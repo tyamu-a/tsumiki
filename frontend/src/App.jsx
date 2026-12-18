@@ -129,7 +129,7 @@ function App() {
 
       {error && <p className="error">{error}</p>}
 
-      <section className="section">
+      <section className="section pile-section">
         <div className="section-heading">
           <div>
             <p className="eyebrow">YOUR BOOK PILE</p>
@@ -137,50 +137,60 @@ function App() {
           </div>
           <span className="count">{unreadBooks.length} BOOKS</span>
         </div>
+
         {loading ? (
           <p className="empty">本を読み込んでいるよ...</p>
         ) : unreadBooks.length === 0 ? (
           <p className="empty">ここはまだ空っぽ。最初の一冊を積んでみよう。</p>
         ) : (
-          <div className="book-list">
-            {unreadBooks.map((book, index) => (
-              <article
-                className={`book-card pile-card pile-${index % 3}`}
-                key={book.id}
-              >
-                <div className="book-cover">
-                  <span>BOOK {String(index + 1).padStart(2, "0")}</span>
-                  <b>{book.title}</b>
-                  <small>{book.author || "著者未登録"}</small>
-                </div>
-                <div className="book-info">
-                  <span className="status-tag">
-                    {statusLabels[book.status]}
-                  </span>
-                  <h3>{book.title}</h3>
-                  <p>{book.author || "著者未登録"}</p>
-                  {book.memo && <p className="memo">{book.memo}</p>}
-                  <div className="book-actions">
-                    <select
-                      aria-label={`${book.title}の状態`}
-                      value={book.status}
-                      onChange={(e) => updateStatus(book, e.target.value)}
-                    >
-                      <option value="UNREAD">積読</option>
-                      <option value="READING">読書中</option>
-                      <option value="COMPLETED">読了</option>
-                      <option value="CANDIDATE">気になる</option>
-                    </select>
-                    <button
-                      className="delete-button"
-                      onClick={() => deleteBook(book.id)}
-                    >
-                      削除
-                    </button>
+          <div className="pile-layout">
+            <div className="pile-details">
+              <p className="pile-list-title">積んでいる本</p>
+              <ul className="pile-book-list">
+                {unreadBooks.map((book) => (
+                  <li key={book.id} className="pile-book-item">
+                    <div className="pile-book-description">
+                      <strong>{book.title}</strong>
+                      <span>{book.author || "著者未登録"}</span>
+                    </div>
+
+                    <div className="pile-book-actions">
+                      <select
+                        aria-label={`${book.title}の状態`}
+                        value={book.status}
+                        onChange={(e) => updateStatus(book, e.target.value)}
+                      >
+                        <option value="UNREAD">積読</option>
+                        <option value="READING">読書中</option>
+                        <option value="COMPLETED">読了</option>
+                        <option value="CANDIDATE">気になる</option>
+                      </select>
+                      <button
+                        className="delete-button"
+                        onClick={() => deleteBook(book.id)}
+                      >
+                        削除
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pile-tower-area">
+              <div className="pile-tower">
+                {unreadBooks.map((book, index) => (
+                  <div
+                    className={`pile-brick pile-brick-${index % 5}`}
+                    key={book.id}
+                    title={`${book.title}${book.author ? ` / ${book.author}` : ""}`}
+                  >
+                    <span>{book.title}</span>
                   </div>
-                </div>
-              </article>
-            ))}
+                ))}
+              </div>
+              <div className="pile-tower-base" />
+            </div>
           </div>
         )}
       </section>
