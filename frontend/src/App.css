@@ -411,7 +411,16 @@ img {
   font-weight: 700;
 }
 
-.book-form label span {
+.label-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.book-form .required-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff0f2;
   color: #c58c9d;
   font-size: 10px;
 }
@@ -515,4 +524,116 @@ footer {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+/* ===== TSUMIKI design polish ===== */
+
+/* ページ全体にやわらかな奥行きを */
+.app {
+  position: relative;
+}
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(110, 151, 181, 0.09);
+}
+
+/* 見出しを綺麗に */
+.section-heading h2 {
+  letter-spacing: 0.04em;
+}
+
+.section-heading .eyebrow {
+  letter-spacing: 0.2em;
+}
+
+/* 本のカードに立体感を */
+.book-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(87, 115, 139, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(87, 115, 139, 0.12);
+}
+
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 5px 0 rgba(90, 120, 145, 0.12),
+    2px 3px 5px rgba(70, 90, 110, 0.08);
+}
+
+.book-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 9px;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* 本棚を木の家具らしく */
+.shelf {
+  position: relative;
+  padding-top: 24px;
+  border-bottom-width: 14px;
+  box-shadow: 0 7px 0 rgba(192, 168, 141, 0.12);
+}
+
+.spine {
+  position: relative;
+  box-shadow:
+    inset 4px 0 rgba(255, 255, 255, 0.3),
+    inset -2px 0 rgba(70, 70, 70, 0.06),
+    2px 0 3px rgba(70, 70, 70, 0.06);
+  transition:
+    height 0.2s ease,
+    filter 0.2s ease;
+}
+
+.spine:hover {
+  filter: brightness(1.04);
+}
+
+/* フォームをやさしく、操作しやすく */
+.book-form {
+  box-shadow: 0 8px 28px rgba(110, 151, 181, 0.07);
+}
+
+.book-form input,
+.book-form select,
+.book-form textarea {
+  border-color: #e4eaf0;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.book-form input:focus,
+.book-form select:focus,
+.book-form textarea:focus {
+  border-color: #a9cde8;
+  box-shadow: 0 0 0 3px rgba(169, 205, 232, 0.18);
+  outline: none;
+}
+
+.add-button {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+.add-button:hover {
+  background: #a9cde8;
+  box-shadow: 0 7px 16px rgba(113, 157, 190, 0.22);
 }

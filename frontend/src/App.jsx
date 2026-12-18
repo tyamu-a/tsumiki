@@ -109,7 +109,7 @@ function App() {
         <p className="welcome-text">
           まだ読んでいない本も、読み終えた本も。
           <br />
-          あなたの読書の記録を、ここに。
+          日々の読書の記録を、ここに。
         </p>
         <div className="stats">
           <div>
@@ -118,11 +118,11 @@ function App() {
           </div>
           <div>
             <strong>{completedBooks.length}</strong>
-            <span>読了した本</span>
+            <span>読了</span>
           </div>
           <div>
             <strong>{candidateBooks.length}</strong>
-            <span>購入候補</span>
+            <span>気になる</span>
           </div>
         </div>
       </section>
@@ -169,7 +169,7 @@ function App() {
                       <option value="UNREAD">積読</option>
                       <option value="READING">読書中</option>
                       <option value="COMPLETED">読了</option>
-                      <option value="CANDIDATE">購入候補</option>
+                      <option value="CANDIDATE">気になる</option>
                     </select>
                     <button
                       className="delete-button"
@@ -223,7 +223,7 @@ function App() {
                 <option value="UNREAD">積読</option>
                 <option value="READING">読書中</option>
                 <option value="COMPLETED">読了</option>
-                <option value="CANDIDATE">購入候補</option>
+                <option value="CANDIDATE">気になる</option>
               </select>
               <button
                 className="delete-button"
@@ -280,7 +280,10 @@ function App() {
         </div>
         <form className="book-form" onSubmit={addBook}>
           <label>
-            本のタイトル <span>必須</span>
+            <div className="label-heading">
+              <span>本のタイトル</span>
+              <span className="required-badge">必須</span>
+            </div>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -310,7 +313,7 @@ function App() {
             <textarea
               value={memo}
               onChange={(e) => setMemo(e.target.value)}
-              placeholder="読んでみたい理由、感想など"
+              placeholder="読んでみたい理由、感想"
               rows="3"
             />
           </label>
