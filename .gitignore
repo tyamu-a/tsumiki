@@ -1,0 +1,36 @@
+
+# Java / Maven
+target/
+*.class
+*.log
+
+# Frontend / Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.ipr
+
+# OS
+.DS_Store
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+src/main/resources/application.properties
