@@ -110,33 +110,47 @@ img {
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 30px;
 }
 
 .stats > div {
   display: flex;
-  min-width: 112px;
+  min-width: 125px;
+  flex: 1;
   flex-direction: column;
-  gap: 5px;
-  padding: 14px 18px;
-  border: 1px solid #ffffff;
-  border-radius: 18px;
-  background: rgb(255 255 255 / 75%);
+  gap: 7px;
+  padding: 18px 20px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 22px;
+  background: #fffaf0;
+  box-shadow: 0 5px 16px rgb(22 39 64 / 12%);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stats > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgb(22 39 64 / 16%);
 }
 
 .stats strong {
-  color: #567b9d;
-  font-size: 25px;
+  color: #405a7b;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .stats span {
-  color: #8999a8;
-  font-size: 11px;
+  color: #8290a3;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
 }
 
 .section {
-  margin: 0 0 44px;
+  margin: 0 0 48px;
 }
 
 .section-heading {
@@ -144,13 +158,16 @@ img {
   align-items: end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e3e8f0;
 }
 
 .section-heading h2 {
   margin: 0;
-  color: #526c84;
+  color: #405a7b;
   font-size: 23px;
+  line-height: 1.8;
 }
 
 .count {
@@ -182,7 +199,7 @@ img {
   padding: 24px;
   border: 1px solid #e9e8e1;
   border-radius: 20px;
-  background: #ffffff;
+  background: #f7f4ec;
 }
 
 .pile-details {
@@ -265,7 +282,7 @@ img {
   justify-content: flex-end;
   padding: 20px 12px 0;
   border-radius: 16px;
-  background: #fffaf2;
+  background: #f0eee8;
 }
 
 .pile-tower {
@@ -879,30 +896,35 @@ textarea {
   color: #fff3c9;
   pointer-events: none;
   user-select: none;
+  line-height: 1;
 }
 
 .star-one {
-  top: 18%;
-  right: 18%;
-  font-size: 18px;
+  top: 22%;
+  right: 20%;
+  font-size: 16px;
+  opacity: 0.9;
 }
 
 .star-two {
-  top: 36%;
-  right: 8%;
+  top: 43%;
+  right: 9%;
   font-size: 25px;
+  opacity: 0.65;
 }
 
 .star-three {
-  top: 10%;
-  right: 35%;
-  font-size: 12px;
+  top: 13%;
+  right: 38%;
+  font-size: 11px;
+  opacity: 0.8;
 }
 
 .star-four {
-  top: 56%;
-  right: 25%;
-  font-size: 24px;
+  top: 65%;
+  right: 30%;
+  font-size: 20px;
+  opacity: 0.75;
 }
 
 /* 小さな三日月 */
@@ -931,4 +953,21 @@ textarea {
   .star-two {
     right: 6%;
   }
+}
+/* 読了した本棚のデザイン */
+
+.shelf-section .shelf {
+  padding: 24px 20px 18px;
+  border-radius: 20px;
+  background: #f0eee8;
+  box-shadow: inset 0 -5px 0 #d9cfc0;
+}
+
+.shelf-section .spine {
+  border-radius: 5px 5px 2px 2px;
+  box-shadow: 2px 3px 5px rgb(54 65 83 / 12%);
+}
+
+.shelf-section .completed-row {
+  border-bottom: 1px solid #e5e0d7;
 }
