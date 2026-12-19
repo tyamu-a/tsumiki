@@ -774,6 +774,8 @@ textarea {
 
 /* 夜空のウェルカムエリア */
 .welcome {
+  position: relative;
+  overflow: hidden;
   padding: 38px;
   border-color: #dce4f3;
   background: linear-gradient(135deg, #263954 0%, #465d7c 55%, #7186a3 100%);
@@ -781,18 +783,23 @@ textarea {
 }
 
 /* ウェルカムエリアの文字 */
-.welcome .eyebrow {
+.welcome .eyebrow,
+.welcome h1,
+.welcome .welcome-text,
+.welcome .stats {
+  position: relative;
   z-index: 1;
+}
+
+.welcome .eyebrow {
   color: #c8d7f0;
 }
 
 .welcome h1 {
-  z-index: 1;
   color: #fffaf0;
 }
 
 .welcome .welcome-text {
-  z-index: 1;
   color: #e0e8f5;
 }
 
