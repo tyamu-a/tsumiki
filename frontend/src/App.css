@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Mochiy+Pop+One&display=swap");
+
 /* TSUMIKIの基本デザイン */
 #root {
   width: 100%;
@@ -12,7 +14,7 @@ body {
   margin: 0;
   background: #fffaf0;
   color: #42536a;
-  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
 }
 
 button,
@@ -755,7 +757,7 @@ footer {
   filter: brightness(1.04);
 }
 
-/* フォームをやさしく、操作しやすく */
+/* フォームを操作しやすく */
 .book-form {
   box-shadow: 0 8px 28px rgba(110, 151, 181, 0.07);
 }
@@ -787,4 +789,35 @@ footer {
 .add-button:hover {
   background: #a9cde8;
   box-shadow: 0 7px 16px rgba(113, 157, 190, 0.22);
+}
+
+/* ===== TSUMIKI cute typography ===== */
+
+/* ロゴぷっくり */
+.brand {
+  font-family: "Mochiy Pop One", sans-serif;
+}
+
+/* メインタイトル */
+.welcome h1 {
+  font-family: "Mochiy Pop One", sans-serif;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* セクションの見出し */
+.section-heading h2 {
+  font-family: "Mochiy Pop One", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* 本文やボタンは丸く読みやすく */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
 }
