@@ -97,18 +97,16 @@ TSUMIKIでは、本の状態を分けて管理することで、今読みたい�
 現時点では、1冊の本を管理する `books` テーブルのみを使用しています。
 ユーザー管理や複数テーブル間のリレーションは、現在の実装には含まれていません。
 
-```mermaid
 erDiagram
-    BOOKS {
-        BIGINT id PK
-        VARCHAR title "タイトル"
-        VARCHAR author "著者"
-        VARCHAR status "状態"
-        DATE purchaseDate "購入日"
-        DATE completedDate "読了日"
-        TEXT memo "メモ"
-    }
-```
+BOOKS {
+BIGINT id PK
+VARCHAR title "タイトル"
+VARCHAR author "著者"
+VARCHAR status "状態"
+DATE purchaseDate "購入日"
+DATE completedDate "読了日"
+TEXT memo "メモ"
+}
 
 `status` には、画面上で `CANDIDATE`、`UNREAD`、`READING`、`COMPLETED` のいずれかを保存します。
 
@@ -122,71 +120,59 @@ erDiagram
 
 ### 1. リポジトリを取得
 
-```bash
 git clone https://github.com/tyamu-a/tsumiki.git
 cd tsumiki
-```
 
 ### 2. MySQL のデータベースを作成
 
 MySQL を起動し、`tsumiki` という名前のデータベースを作成します。
 
-```sql
 CREATE DATABASE tsumiki;
-```
 
 ### 3. バックエンドの接続設定
 
-`src/main/resources/application.example.properties` を同じ場所に `application.properties` という名前でコピーし、MySQL のユーザー名とパスワードを設定します。
+`src/main/resources/application.example.properties` を、同じディレクトリ内に `application.properties` という名前でコピーします。
 
-```bash
-cp src/main/resources/application.example.properties \
-   src/main/resources/application.properties
-```
+cp src/main/resources/application.example.properties src/main/resources/application.properties
 
-`application.properties` の次の項目を自分の環境に合わせて変更してください。
+作成した `application.properties` を開き、MySQL のユーザー名とパスワードを自分の環境に合わせて設定してください。
 
-```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/tsumiki
 spring.datasource.username=YOUR_DB_USERNAME
 spring.datasource.password=YOUR_DB_PASSWORD
-```
+
+`YOUR_DB_USERNAME` と `YOUR_DB_PASSWORD` は、自分の MySQL 環境に合わせて変更してください。
 
 `spring.jpa.hibernate.ddl-auto=update` により、アプリ起動時にエンティティをもとにテーブルが作成・更新されます。
 
 ### 4. バックエンドを起動
 
-リポジトリのルートで実行します。
+リポジトリのルートディレクトリで実行します。
 
-```bash
 ./mvnw spring-boot:run
-```
 
 バックエンドは `http://localhost:8080` で起動します。
 
 ### 5. フロントエンドを起動
 
-別のターミナルで `frontend` ディレクトリに移動します。
+別のターミナルを開き、`frontend` ディレクトリに移動します。
 
-```bash
 cd frontend
 npm install
 npm run dev
-```
 
 表示された URL（通常は `http://localhost:5173`）をブラウザで開いてください。
+
 フロントエンドは `http://localhost:8080/api/books` に接続します。
 
-### 確認用コマンド
+### 6. テスト・動作確認
 
 フロントエンドのビルドと Lint は、`frontend` ディレクトリで実行できます。
 
-```bash
 npm run build
 npm run lint
-```
 
-バックエンドのテストは、リポジトリのルートで実行できます。
+バックエンドのテストは、リポジトリのルートディレクトリで実行できます。
 
 ./mvnw test
 
