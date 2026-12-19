@@ -100,17 +100,36 @@ function App() {
       </header>
 
       <section className="welcome">
+        <span className="welcome-star star-one" aria-hidden="true">
+          ✦
+        </span>
+        <span className="welcome-star star-two" aria-hidden="true">
+          ✧
+        </span>
+        <span className="welcome-star star-three" aria-hidden="true">
+          ✦
+        </span>
+        <span className="welcome-star star-four" aria-hidden="true">
+          ⋆
+        </span>
+        <span className="welcome-moon" aria-hidden="true">
+          ☾
+        </span>
+
         <p className="eyebrow">MY LITTLE LIBRARY</p>
+
         <h1>
           読みたい気持ちも、
           <br />
           積み重ねていこう。
         </h1>
+
         <p className="welcome-text">
           まだ読んでいない本も、読み終えた本も。
           <br />
           日々の読書の記録を、ここに。
         </p>
+
         <div className="stats">
           <div>
             <strong>{unreadBooks.length}</strong>

@@ -813,11 +813,122 @@ footer {
   line-height: 1.8;
 }
 
-/* 本文やボタンは丸く読みやすく */
+/* 丸く読みやすく */
 body,
 button,
 input,
 select,
 textarea {
   font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+}
+/* ===== TSUMIKI night sky design ===== */
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  padding: 38px;
+  border: 1px solid #dce4f3;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #263954 0%, #465d7c 55%, #7186a3 100%);
+  box-shadow: 0 12px 35px rgba(35, 52, 78, 0.15);
+}
+
+/* ウェルカムエリアの文字 */
+.welcome .eyebrow {
+  position: relative;
+  z-index: 1;
+  color: #c8d7f0;
+}
+
+.welcome h1 {
+  position: relative;
+  z-index: 1;
+  color: #fffaf0;
+}
+
+.welcome .welcome-text {
+  position: relative;
+  z-index: 1;
+  color: #e0e8f5;
+}
+
+/* 冊数カード */
+.welcome .stats {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome .stats > div {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 250, 240, 0.94);
+  box-shadow: 0 4px 14px rgba(20, 35, 60, 0.08);
+}
+
+.welcome .stats strong {
+  color: #405a7b;
+}
+
+.welcome .stats span {
+  color: #7d8da3;
+}
+
+/* 小さな星 */
+.welcome-star {
+  position: absolute;
+  z-index: 0;
+  color: #fff3c9;
+  pointer-events: none;
+  user-select: none;
+}
+
+.star-one {
+  top: 18%;
+  right: 18%;
+  font-size: 18px;
+}
+
+.star-two {
+  top: 36%;
+  right: 8%;
+  font-size: 25px;
+}
+
+.star-three {
+  top: 10%;
+  right: 35%;
+  font-size: 12px;
+}
+
+.star-four {
+  top: 56%;
+  right: 25%;
+  font-size: 24px;
+}
+
+/* 小さな三日月 */
+.welcome-moon {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  color: #f9e9b9;
+  font-size: 38px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* スマホでも余白を調整 */
+@media (max-width: 600px) {
+  .welcome {
+    padding: 28px 20px;
+  }
+
+  .welcome-moon {
+    top: 14px;
+    right: 18px;
+    font-size: 30px;
+  }
+
+  .star-two {
+    right: 6%;
+  }
 }
