@@ -3,13 +3,6 @@ import "./App.css";
 
 const API_URL = "http://localhost:8080/api/books";
 
-const statusLabels = {
-  CANDIDATE: "購入候補",
-  UNREAD: "積読",
-  READING: "読書中",
-  COMPLETED: "読了",
-};
-
 function App() {
   const [books, setBooks] = useState([]);
   const [title, setTitle] = useState("");
@@ -35,6 +28,9 @@ function App() {
   }
 
   useEffect(() => {
+    // 初回表示時にAPIから本のデータを取得する
+    // データ取得に伴う状態更新のため、このルールを適用しない
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBooks();
   }, []);
 
