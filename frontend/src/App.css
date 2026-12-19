@@ -212,8 +212,10 @@ img {
   display: flex;
   min-width: 0;
   flex: 1;
-  flex-direction: column;
-  gap: 5px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .pile-book-description strong {
@@ -230,7 +232,8 @@ img {
 .pile-book-actions {
   display: flex;
   flex-shrink: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 6px;
 }
 
@@ -284,6 +287,7 @@ img {
 }
 
 .pile-brick span {
+  display: -webkit-box;
   overflow: hidden;
   max-width: 100%;
   color: #52647a;
@@ -292,9 +296,12 @@ img {
   font-weight: 900;
   -webkit-text-stroke: 0.3px currentColor;
   letter-spacing: 0.03em;
+  line-height: 1.4;
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .pile-brick-0 {
@@ -491,7 +498,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 4px;
+  padding: 12px 4px;
   border-bottom: 1px solid #eee9e1;
 }
 
@@ -499,8 +506,11 @@ img {
 .candidate-list li > div:first-child {
   display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: 5px;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .completed-row strong,
@@ -604,11 +614,6 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .app {
-    width: min(100% - 24px, 960px);
-    padding-top: 12px;
-  }
-
   .header-note {
     font-size: 10px;
   }
@@ -651,8 +656,14 @@ footer {
 
   .completed-row,
   .candidate-list li {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .completed-row > .book-actions,
+  .candidate-list .book-actions {
+    flex-shrink: 0;
+    margin-top: 0;
   }
 
   .pile-layout {
