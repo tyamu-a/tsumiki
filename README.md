@@ -94,19 +94,20 @@ TSUMIKIでは、本の状態を分けて管理することで、今読みたい�
 
 ## ER図
 
-現時点では、1冊の本を管理する `books` テーブルのみを使用しています。
-ユーザー管理や複数テーブル間のリレーションは、現在の実装には含まれていません。
+現時点では、1冊の本を管理する `books` テーブルのみを使用しています。ユーザー管理や複数テーブル間のリレーションは、現在の実装には含まれていません。
 
+```mermaid
 erDiagram
-BOOKS {
-BIGINT id PK
-VARCHAR title "タイトル"
-VARCHAR author "著者"
-VARCHAR status "状態"
-DATE purchaseDate "購入日"
-DATE completedDate "読了日"
-TEXT memo "メモ"
-}
+    BOOKS {
+        BIGINT id PK
+        VARCHAR title "タイトル"
+        VARCHAR author "著者"
+        VARCHAR status "状態"
+        DATE purchaseDate "購入日"
+        DATE completedDate "読了日"
+        TEXT memo "メモ"
+    }
+```
 
 `status` には、画面上で `CANDIDATE`、`UNREAD`、`READING`、`COMPLETED` のいずれかを保存します。
 
