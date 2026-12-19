@@ -772,45 +772,39 @@ textarea {
 }
 /* ===== TSUMIKI night sky design ===== */
 
+/* 夜空のウェルカムエリア */
 .welcome {
-  position: relative;
-  overflow: hidden;
   padding: 38px;
-  border: 1px solid #dce4f3;
-  border-radius: 28px;
+  border-color: #dce4f3;
   background: linear-gradient(135deg, #263954 0%, #465d7c 55%, #7186a3 100%);
-  box-shadow: 0 12px 35px rgba(35, 52, 78, 0.15);
+  box-shadow: 0 12px 35px rgb(35 52 78 / 15%);
 }
 
 /* ウェルカムエリアの文字 */
 .welcome .eyebrow {
-  position: relative;
   z-index: 1;
   color: #c8d7f0;
 }
 
 .welcome h1 {
-  position: relative;
   z-index: 1;
   color: #fffaf0;
 }
 
 .welcome .welcome-text {
-  position: relative;
   z-index: 1;
   color: #e0e8f5;
 }
 
 /* 冊数カード */
 .welcome .stats {
-  position: relative;
   z-index: 1;
 }
 
 .welcome .stats > div {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 250, 240, 0.94);
-  box-shadow: 0 4px 14px rgba(20, 35, 60, 0.08);
+  border-color: rgb(255 255 255 / 45%);
+  background: rgb(255 250 240 / 94%);
+  box-shadow: 0 4px 14px rgb(20 35 60 / 8%);
 }
 
 .welcome .stats strong {
@@ -870,24 +864,7 @@ textarea {
   pointer-events: none;
 }
 
-/* スマホでも余白を調整 */
-@media (max-width: 600px) {
-  .welcome {
-    padding: 28px 20px;
-  }
-
-  .welcome-moon {
-    top: 14px;
-    right: 18px;
-    font-size: 30px;
-  }
-
-  .star-two {
-    right: 6%;
-  }
-}
-/* 読了した本棚のデザイン */
-
+/* 読了した本棚 */
 .shelf-section .shelf {
   padding: 24px 20px 18px;
   border-radius: 20px;
@@ -902,4 +879,21 @@ textarea {
 
 .shelf-section .completed-row {
   border-bottom: 1px solid #e5e0d7;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .welcome {
+    padding: 28px 20px;
+  }
+
+  .welcome-moon {
+    top: 14px;
+    right: 18px;
+    font-size: 30px;
+  }
+
+  .star-two {
+    right: 6%;
+  }
 }
